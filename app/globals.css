@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+/* ===== Diseño "Brutal Kitchen": papel, tinta negra y lima ===== */
+:root {
+  --paper: #f3efe4;
+  --surface: #ffffff;
+  --ink: #111111;
+  --muted: #5d5a52;
+  --line: #111111;
+  --brand: #c8f031;      /* lima */
+  --brand-dark: #a9d114;
+  --accent: #ff4f2e;     /* tomate */
+  --sky: #8fd3ff;
+  --on-brand: #111111;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #121212;
+    --surface: #1c1c1c;
+    --ink: #f3efe4;
+    --muted: #a8a397;
+    --line: #f3efe4;
+    --brand: #c8f031;
+    --brand-dark: #dbff5c;
+    --accent: #ff6a4d;
+    --sky: #5bb8f0;
+    --on-brand: #111111;
+  }
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-cream: var(--paper);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-brand: var(--brand);
+  --color-brand-dark: var(--brand-dark);
+  --color-accent: var(--accent);
+  --color-sky: var(--sky);
+  --color-on-brand: var(--on-brand);
+  --font-sans: var(--font-grotesk);
+  --font-display: var(--font-serif-display);
+}
+
+body {
+  background-color: var(--paper);
+  background-image: radial-gradient(color-mix(in srgb, var(--ink) 12%, transparent) 1px, transparent 1px);
+  background-size: 22px 22px;
+  color: var(--ink);
+}
+
+::selection {
+  background: var(--brand);
+  color: var(--on-brand);
+}
+
+/* Caja brutalista: borde grueso + sombra dura */
+@utility brut {
+  border: 2px solid var(--line);
+  box-shadow: 4px 4px 0 0 var(--line);
+}
+@utility brut-sm {
+  border: 2px solid var(--line);
+  box-shadow: 2px 2px 0 0 var(--line);
+}
+@utility brut-hover {
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  &:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 0 var(--line);
+  }
+  &:active {
+    transform: translate(2px, 2px);
+    box-shadow: 0 0 0 0 var(--line);
+  }
+}
+
+/* Cinta de texto en movimiento */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee { animation: marquee 28s linear infinite; }
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(16px) rotate(-1deg); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes dialog-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+.toast-in { animation: toast-in 0.2s ease-out; }
+.dialog-in { animation: dialog-in 0.18s ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  .toast-in, .dialog-in, .marquee { animation: none; }
+  .brut-hover:hover, .brut-hover:active { transform: none; }
+}
